@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tindahan Inventory</title><link rel="stylesheet" href="css/main.css"></head><body>
+<section id="login" hidden><form id="lf" class="glass"><h1>Tindahan</h1><p class="muted">Sign in to manage your store</p>
+<label>Email<input id="em" type="email" required autocomplete="username"></label>
+<label>Password<input id="pw" type="password" required minlength="6" autocomplete="current-password"></label>
+<button class="btn">Sign in</button><div class="row"><button type="button" class="link" id="su">Create account</button><button type="button" class="link" id="fp">Forgot password</button></div></form></section>
+<div id="app" hidden><aside id="side"><div class="brand">Tindahan</div><nav id="nav"></nav><div class="who"><span id="who"></span><button class="link" id="out">Log out</button></div></aside>
+<main><header><button id="burger" class="btn ghost" aria-label="Open menu">Menu</button><h2 id="title"></h2><time id="clock"></time></header><div id="view"></div></main></div>
+<dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="js/config.js"></script><script src="js/app.js"></script><script src="js/inventory.js"></script><script src="js/pos.js"></script><script>boot()</script></body></html>
