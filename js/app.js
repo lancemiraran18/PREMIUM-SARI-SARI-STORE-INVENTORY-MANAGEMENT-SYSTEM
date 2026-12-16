@@ -25,7 +25,9 @@ async function boot(){
   $('#burger').onclick=()=>$('#side').classList.toggle('open');
   $('#out').onclick=async()=>{await db.auth.signOut();location.reload()};
   $('#lf').onsubmit=async e=>{e.preventDefault();const{data,error}=await db.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});error?toast(error.message,1):enter(data.user)};
-  $('#su').onclick=async()=>{const{error}=await db.auth.signUp({email:$('#em').value.trim(),password:$('#pw').value});toast(error?error.message:'Account created. Confirm your email if asked, then sign in.',!!error)};
+  $('#su').onclick=async()=>{const email=$('#em').value.trim(),password=$('#pw').value;
+    if(!email||password.length<6)return toast('Type your email and a password of at least 6 characters first',1);
+    const{error}=await db.auth.signUp({email,password});toast(error?error.message:'Account created. Confirm your email if asked, then sign in.',!!error)};
   $('#fp').onclick=async()=>{const em=$('#em').value.trim();if(!em)return toast('Type your email first',1);const{error}=await db.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});toast(error?error.message:'Reset link sent to your email',!!error)};
   setInterval(()=>$('#clock').textContent=new Date().toLocaleString('en-PH',{dateStyle:'medium',timeStyle:'short'}),1000);
   const{data:{session}}=await db.auth.getSession();session?enter(session.user):$('#login').hidden=false;
